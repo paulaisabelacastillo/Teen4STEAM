@@ -1,0 +1,49 @@
+
+body {
+    background: linear-gradient(to right, #7a1bd1, #ff69b4);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.card {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+}
+.btn-option {
+    width: 100%;
+    margin: 5px 0;
+}
+.btn-option.selected {
+    background-color: #c85ada !important;
+    color: white;
+}
+#next-btn {
+    background-color: #9b30ff;
+    border-color: #9b30ff;
+    margin-top: 20px;
+    position: relative;
+    font-size: 1.3em;
+    padding: 10px 18px;
+}
+next-btn:hover {
+    background-color: #892be2;
+    border-color: #892be2;
+}
+.big-text, #trivia-content {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+feedback {
+    font-size: 1.3em;
+    color: rgb(136, 255, 0);
+    margin-top: 40px;
+}
+trivia-card p {
+    margin-bottom: 5px;
+}
+    

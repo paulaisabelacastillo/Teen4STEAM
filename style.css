@@ -21,7 +21,7 @@ body {
     top: 0;
     left: 0;
     z-index: 10;
-    background: none; /* Asegurar que no tenga fondo */
+    background: none; 
 }
 
 .left {
@@ -38,7 +38,7 @@ body {
 
 .left h1 {
     color: #470a71;
-    font-size: 4rem; /* Aumentado el tamaño del h1 */
+    font-size: 4rem; 
     margin-top: 50px;
     margin-bottom: 20px;
 }

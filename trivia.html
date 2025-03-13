@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Days to be a STEAM Explorer</title>
+    <link rel="stylesheet" href="trivia.css">
+    
+</head>
+<body>
+    </nav>
+    <h1 class="mt-5">¡Pon a prueba tus conocimientos con estas trivias de programación! </h1>
+    <div class="container mt-4">
+        <div id="trivia-card" class="card p-3 mx-auto">
+            <h2 id="trivia-title">Dato Curioso</h2>
+            <p id="trivia-content"></p>
+            <div id="options-container" class="mt-3"></div>
+            <p id="feedback" class="mt-3 fw-bold"></p>
+            <button id="next-btn" class="btn btn-primary">Siguiente</button>
+        </div>
+    </div>
+    <script>
+        const triviaQuestions = [
+            { question: "¿Cuál es considerado el primer videojuego de la historia?", options: ["Pong", "Pac-Man", "Tennis for Two", "Donkey Kong"], answer: "Tennis for Two" },
+            { question: "¿En qué se basó el diseño del mapa de The Legend of Zelda: Ocarina of Time?", options: ["Un parque en Kioto", "Un parque en Kioto", "Un castillo real japonés", "Un cuento de hadas europeo"], answer: "Un castillo real japonés" },
+            { question: " ¿Cuál es el videojuego más vendido de todos los tiempos?", options: ["Tetris", "Grand Theft Auto V", "Minecraft ", "Super Mario Bros"], answer: "Minecraft " }, 
+            { question: "¿Cómo se llamaba Mario en su primera aparición?", options: ["Luigi", "Mr.M", "JumpMan", "Big red"], answer: "JumpMan"}
+        ];
+
+        const funFacts = [
+            "El primer videojuego de la historia fue Tennis for Two (1958), creado por el físico William Higinbotham.",
+            "El mapa de The Legend of Zelda: Ocarina of Time está basado en un castillo real que se encuentra en Japón conocido como castillo de Himeji.",
+            "Minecraft es el videojuego más vendido de la historia, con más de 300 millones de copias.",
+            "Mario fue creado en 1981 como Jumpman y no tenía nombre hasta que se lo dieron en honor al dueño de una bodega alquilada por Nintendo."
+        ];
+
+        let currentQuestionIndex = 0;
+        let funFactIndex = 0;
+        let showFunFact = true;
+
+        const titleElement = document.getElementById("trivia-title");
+        const contentElement = document.getElementById("trivia-content");
+        const optionsContainer = document.getElementById("options-container");
+        const feedbackElement = document.getElementById("feedback");
+        const nextButton = document.getElementById("next-btn");
+
+        function loadTrivia() {
+            if (showFunFact) {
+                titleElement.innerText = "Dato Curioso";
+                contentElement.innerText = funFacts[funFactIndex];
+                optionsContainer.innerHTML = "";
+                feedbackElement.innerText = "";
+                funFactIndex = (funFactIndex + 1) % funFacts.length;
+                showFunFact = false;
+            } else {
+                titleElement.innerText = triviaQuestions[currentQuestionIndex].question;
+                contentElement.innerText = "";
+                optionsContainer.innerHTML = "";
+                triviaQuestions[currentQuestionIndex].options.forEach(option => {
+                    const btn = document.createElement("button");
+                    btn.innerText = option;
+                    btn.classList.add("btn", "btn-light", "btn-option");
+                    btn.onclick = () => checkAnswer(option, btn);
+                    optionsContainer.appendChild(btn);
+                });
+                feedbackElement.innerText = "";
+                currentQuestionIndex = (currentQuestionIndex + 1) % triviaQuestions.length;
+                showFunFact = true;
+            }
+        }
+
+        function checkAnswer(option, btn) {
+            document.querySelectorAll(".btn-option").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            if (option === triviaQuestions[currentQuestionIndex - 1].answer) {
+                feedbackElement.innerText = "¡Correcto! 🎉";
+                feedbackElement.style.color = "lightgreen";
+            } else {
+                feedbackElement.innerText = "Incorrecto ❌";
+                feedbackElement.style.color = "red";
+            }
+            document.querySelectorAll(".btn-option").forEach(b => b.disabled = true);
+        }
+
+        nextButton.addEventListener("click", loadTrivia);
+        loadTrivia();
+    </script>
+</body>
+</html>
