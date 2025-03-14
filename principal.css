@@ -1,4 +1,4 @@
-.body {
+body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f8dadc;
@@ -91,7 +91,7 @@
     max-width: 900px;
     margin: 50px auto;
     padding: 20px;
-    background-color: #f8dadc;
+    background-color: transparent;  /* Elimina el color de fondo */
     border-radius: 15px;
 }
 

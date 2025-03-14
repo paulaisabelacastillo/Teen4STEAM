@@ -9,11 +9,12 @@
 </head>
 <body>
     <nav class="navbar">
-
+        <!-- Logo -->
         <div class="logo">
             <img src="img/logo morado.png">
         </div>
 
+        <!-- Menú con imágenes -->
         <div class="menu">
             <a href="principal.html"><img src="img/home.png"></a>
             <a href=""><img src="img/my tutor.png"></a>
@@ -26,6 +27,7 @@
         </div>
         
 
+        <!-- Search Bar y Usuario -->
         <div class="right-section">
             <div class="search-box">
                 <input type="text" placeholder="Search...">
@@ -44,6 +46,10 @@
         <div class="profile-img">
             <img id="profileImage" src="https://via.placeholder.com/80" alt="User Image">
             <input type="file" id="imageUpload" accept="image/*">
+        </div>
+        <div class="gender-selection">
+            <button onclick="setGender('male')">Hombre</button>
+            <button onclick="setGender('female')">Mujer</button>
         </div>
         <button class="message-btn" onclick="location.href='mensaje.html'">Message</button>
         
@@ -88,6 +94,15 @@
                 reader.readAsDataURL(file);
             }
         });
+
+        function setGender(gender) {
+            const profileImage = document.getElementById("profileImage");
+            if (gender === 'male') {
+                profileImage.src = "img/perfil_nino.jpeg";
+            } else if (gender === 'female') {
+                profileImage.src = "c:\Users\maria\Proyectos VS\de prueba\img\perfil_nino.jpeg";
+            }
+        }
     </script>
 </body>
-</html>
+</html
