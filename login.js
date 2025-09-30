@@ -20,7 +20,7 @@ const auth = getAuth(app);
 
 
 
-const submit = document.querySelector('.button'); 
+const submit = document.getElementById('submit'); 
 
 submit.addEventListener("click", function (event) {
   event.preventDefault();
